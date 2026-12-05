@@ -1,0 +1,40 @@
+Users|Registrations|Distinct user_id with registration_datetime in W|users|registration_datetime user_id|Growth|Plan acquisition capacity
+Users|Daily active users|Distinct user_id with qualifying event on UTC day|feature_events|user_id timestamp event_name status|Product|Track daily reach
+Users|Returning users|Distinct qualifying users in W with a qualifying event before W|feature_events|user_id timestamp event_name status|Product|Track repeat audience
+Users|Inactive users|Registered accounts with no qualifying event in 30 days as of W end|users + feature_events|user_id registration_datetime timestamp event_name|Lifecycle|Size reactivation audience
+Users|Onboarding completion rate|Distinct signup-cohort users completing onboarding within 7 days / signup cohort users|users|user_id registration_datetime onboarding_completed_at|Growth|Find onboarding friction
+Engagement|Feature usage|Count qualifying event_id grouped by feature in W|feature_events|event_id timestamp event_name feature status|Product|Prioritize feature investment
+Engagement|Feature adoption|Distinct qualifying users of feature in W / distinct qualifying users in W|feature_events|user_id timestamp feature event_name status|Product|Compare feature reach
+Engagement|Repeat usage|Feature users active in at least two UTC dates in W / feature users in W|feature_events|user_id timestamp feature event_name status|Product|Measure habit formation
+Engagement|Task discovery|Count distinct event_id for task_viewed or task_opened by name in W|feature_events|event_id event_name timestamp|Product|Detect discovery friction
+Engagement|Task starts|Distinct activity_id started in W|task_activity|activity_id started_at|Product|Measure attempt demand
+Engagement|Task completions|Distinct activity_id with completed_at in W|task_activity|activity_id completed_at|Product|Measure received completions
+Engagement|Task completion rate|Distinct W-started attempts with validation passed within 7 days / distinct W-started attempts|task_activity|activity_id started_at validated_at validation_status|Product|Locate validation bottlenecks
+Engagement|Task failures|Distinct activity_id with task_failed in W by failure_category|feature_events|subject_id event_name timestamp properties|Engineering|Prioritize failure remediation
+Rewards|Reward transactions|Distinct posted transaction_id linked to reward in W|wallet|transaction_id reward_id posted_at status|Operations|Track ledger workload
+Rewards|Reward credits|Distinct reward_id with credited_at in W|rewards|reward_id credited_at|Operations|Measure credit delivery
+Rewards|Pending rewards|Distinct entitlements whose latest state at W end is pending|feature_events|subject_id event_name timestamp transition_version|Operations|Monitor delayed credits
+Rewards|Reward reversals|Distinct transaction_id on reward_reversed in W|feature_events|properties event_name timestamp|Operations|Investigate reversals
+Rewards|Reward corrections|Distinct transaction_id on reward_corrected in W|feature_events|properties event_name timestamp|Operations|Track adjustment workload
+Rewards|Reward activity by feature|Sum credited reward_amount by feature and reward_unit for credited_at in W|rewards|credited_at reward_amount reward_unit feature|Product|Compare issuance by feature per unit
+Wallet|Wallet transactions|Distinct transaction_id created in W|wallet|transaction_id created_at|Operations|Plan wallet capacity
+Wallet|Wallet credit volume|Sum amount by unit for completed credit-direction movements posted in W|wallet|amount unit direction status posted_at|Finance|Reconcile inbound balances
+Wallet|Redemption activity|Distinct completed redemption movements posted in W|wallet|transaction_id transaction_type status posted_at|Operations|Track asset redemption
+Wallet|Wallet reversals|Distinct compensating reversal movements posted in W|wallet|transaction_id transaction_type original_transaction_id posted_at|Finance|Reconcile compensation activity
+Withdrawals|Withdrawal requests|Distinct withdrawal_id requested in W|withdrawals|withdrawal_id requested_at|Operations|Plan payout workload
+Withdrawals|Completed withdrawals|Distinct IDs entering completed during W|feature_events|subject_id timestamp event_name|Operations|Measure settlements
+Withdrawals|Rejected withdrawals|Distinct IDs entering rejected during W|feature_events|subject_id timestamp event_name|Operations|Investigate rejection patterns
+Withdrawals|Reversed withdrawals|Distinct IDs entering reversed during W|feature_events|subject_id timestamp event_name|Finance|Track payout compensation
+Withdrawals|Pending queue|Distinct IDs whose latest state as of W end is requested, under review or processing|feature_events|subject_id timestamp event_name transition_version|Operations|Allocate review capacity
+Withdrawals|Processing time|Median hours from first processing to first completion for completions in W|feature_events|subject_id timestamp event_name|Operations|Detect processing delays
+Withdrawals|Withdrawal completion rate|Distinct W-requested IDs with first completion within 7 days / distinct W-requested IDs|withdrawals + feature_events|withdrawal_id requested_at subject_id event_name timestamp|Operations|Monitor mature cohort settlement
+Withdrawals|Withdrawal volume|Sum requested_amount by unit on unique completions in W|feature_events|event_name timestamp subject_id properties|Finance|Reconcile settled volume
+Withdrawals|Withdrawal method distribution|Distinct requests by method in W / all requests in W|withdrawals|withdrawal_id requested_at method|Operations|Plan method support
+Referrals|Referrals created|Distinct referral_id created in W|referrals|referral_id created_at|Growth|Measure invitation demand
+Referrals|Referral registrations|Distinct referral_id registered in W|referrals|referral_id registered_at|Growth|Measure attributed signups
+Referrals|Referral activations|Distinct referral_id activated in W|referrals|referral_id activated_at|Growth|Measure qualifying adoption
+Referrals|Referral conversions|Distinct referral_id converted in W|referrals|referral_id converted_at|Growth|Measure verified conversions
+Referrals|Referral conversion rate|Distinct W-created IDs converted within 30 days / distinct W-created IDs|referrals|referral_id created_at converted_at|Growth|Evaluate mature invitation cohorts
+Support|Support requests|Distinct ticket_id on support_request_created in W|feature_events|properties timestamp event_name|Support|Plan queue capacity
+Support|Issue categories|Distinct ticket_id by issue_category / all distinct tickets opened in W|feature_events|properties timestamp event_name|Support|Prioritize common issues
+Support|Help-center engagement|Distinct authenticated user_id with help_article_viewed in W by article|feature_events|properties user_id timestamp event_name|Content|Prioritize article maintenance

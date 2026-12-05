@@ -1,0 +1,7 @@
+# Wallet and withdrawal analytics
+
+Proposed ledger categories include reward credit, redemption, reversal, adjustment and exchange. Use one immutable movement per operation leg, with amount as an unsigned decimal plus direction and unit. At posting time validate the reference to user and business operation. Record pending, completed or failed state through an idempotent transition. Corrections and reversals are linked compensating movements. Group exchange legs with reference_id and reconcile each unit independently. Keep balance snapshots auditable against posted movements.
+
+Proposed payout states are requested → under review (optional) → processing → completed → reversed where applicable. Requested, under review and processing may transition to rejected per approved policy. A rejected request is terminal. Track one request with one or more immutable transitions, preserve occurrence and arrival time, and count a repeated provider notification once. Avoid sending payout destination details to analytics. Export method code and a nonsensitive reason group only.
+
+Use the KPI workbook for volume, methods, requests, outcomes, queue, processing time and completion rate. Queue uses state as of the reporting cutoff. Processing time uses the first processing and first completion timestamps. Preserve original completion when a subsequent reversal posts. Missing lifecycle timestamps exclude the record from duration while its completeness is monitored.

@@ -1,0 +1,5 @@
+# Pipeline and operating model
+
+Start with backend outbox records and a lightweight frontend collector. Land versioned JSON in restricted append-only object storage or a partitioned Postgres raw schema, depending on current operational capacity. Run scheduled transformations to typed models, apply business key and transition checks, and publish approved aggregates. Update dashboards daily after the quality gate. Handle late records with a rolling recompute window and backfill older partitions on demand.
+
+Platform owns collection and delivery alerts. Data engineering owns raw durability, transformations, lineage and retries. Finance and Operations reconcile posted movements and payout transitions. Analytics owns metric definitions, cohort maturity and report refresh. Alert on missed batches, event lag, duplicate conflicts, orphan spikes and reconciliation differences. Route errors with a job run ID and replay from the exact checkpoint. Retain the last successful reporting snapshot when a material quality check fails.

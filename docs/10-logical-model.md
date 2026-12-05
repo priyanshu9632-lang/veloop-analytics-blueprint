@@ -1,0 +1,5 @@
+# Logical data model
+
+The ER diagram is a proposed analytical contract. Users have one account-profile row and many sessions, task attempts, entitlements, ledger movements, payout requests and feature events. A task definition and user have a many-to-many history through task attempts. User accounts participate in referrals in two roles; an invitee can be absent until attribution.
+
+Feature events have a stable event primary key and many-to-one references to users and optional sessions. Resolve the polymorphic subject using event name and schema version. Validate ownership when both account and session are present. Tasks, rewards, wallet entries and withdrawals have stable business keys and independent event histories. One reward can cause multiple movements through credit, reversal and correction. One withdrawal can produce multiple ledger entries through a hold, settlement or return. Link compensating movements by original_transaction_id and reward corrections by original_reward_id. A record may reference both a business operation and its parent ledger movement. Enforce same-owner references and valid transition order in transformations.

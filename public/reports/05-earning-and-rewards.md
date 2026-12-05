@@ -1,0 +1,7 @@
+# Earning and reward analytics
+
+Instrument task viewed → opened → started → completed → validated → credited. A discovery can occur repeatedly, and a start creates an attempt. A provider or client can report completion. A backend validation event records the eligibility decision, and a ledger posting confirms a reward credit. For rates use attempt IDs, a fully matured start cohort and an explicit validation horizon. Measure task type, task version, feature, session, user and start/completion timestamps. Store quoted amount/unit on attempts and actual issued amount/unit on entitlements.
+
+Use a proposed failure taxonomy of tracking, validation, abandonment, provider, system and unknown. Determine abandonment by a versioned expiry rule. Keep raw provider reason codes in restricted storage and map them through an approved reference table. Provider callbacks may be delayed, duplicated or arrive out of order. Match callback reference to an attempt, verify the callback using the approved integration and quarantine ambiguous matches. Report callback age and separate pending states from explicit failure.
+
+Rewards can be pending, credited, reversed or corrected. A credit or compensation links an immutable transaction and originating entitlement. Correct with a linked adjustment and preserve the original event. Use unit-aware decimals and aggregate by unit. Marketing-facing copies must distinguish task activity from actual ledger posting.
