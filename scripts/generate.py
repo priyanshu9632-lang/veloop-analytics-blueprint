@@ -159,6 +159,9 @@ workbook('19-assumption-verification-register.xlsx',[
      ['Project scope and integrity rules','Data_Analyst_01 (4).pdf','Internal','2026-12-05','Confirmed','Confirmed as assignment requirements'],
      ['Simulated user dimension and messy examples','https://drive.google.com/file/d/1O4J9wfhykDpzszd5f2z-_JG4SS7rOGdb/view','Simulated','2026-12-05','Confirmed','Supplied fictional workbook'],
      ['Simulated lifecycle, sessions, events and attempts','https://drive.google.com/file/d/1u2vdTb0MmjKzRqQdnV865XJr1vFi1dYl/view','Simulated','2026-12-05','Confirmed','Supplied fictional workbook; table coverage only'],
+     ['Product help center documents reward units and support topics','https://www.velooprewards.in/help-center','Official','2026-12-05','Confirmed','Verifies public documentation; production events and live feature coverage require confirmation'],
+     ['Public level guidance describes XP-based progression and corrections','https://www.velooprewards.in/help-center/earning/level-system','Official','2026-12-05','Confirmed','Published behavior informs model review; verify implementation with Engineering'],
+     ['Third-party activity can be delayed or fail due to provider conditions','https://www.velooprewards.in/disclaimer','Official','2026-12-05','Confirmed','Supports modelling pending and provider failure independently'],
      ['Product feature availability and event producer contracts','Assignment brief, product context','Internal','2026-12-05','To Be Verified','Feature examples establish candidate areas'],
      ['Proposed analytics contract','Data dictionary and event catalogue','Internal','2026-12-05','Proposed','Requires production owner validation']])])
 workbook('18-readiness-scorecard.xlsx',[('Scorecard',['Area','Score (0–2)','Evidence','Priority','Next gate'],[

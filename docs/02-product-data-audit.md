@@ -1,6 +1,6 @@
 # Product data readiness audit
 
-The assignment brief describes a developing rewards and engagement ecosystem. The two linked workbooks are fictional evidence of possible data shapes. The proposed events and tables require product and engineering review before production use.
+The assignment brief describes a developing rewards and engagement ecosystem. The two linked workbooks are fictional evidence of possible data shapes. The proposed events and tables require product and engineering review before production use. VELOOP’s help center documents reward units, support categories, and XP-based progression. Its disclaimer describes provider tracking failures and delayed credits. These public descriptions establish product context. Engineering must confirm event coverage and lifecycle implementation. [Help center](https://www.velooprewards.in/help-center) · [Level system](https://www.velooprewards.in/help-center/earning/level-system) · [Disclaimer](https://www.velooprewards.in/disclaimer)
 
 | Product area | User action | System outcome | Required data | Business question | Status |
 |---|---|---|---|---|---|
